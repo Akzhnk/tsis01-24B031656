@@ -6,7 +6,8 @@
   --muted: #5a6273;
   --line: #e2dccf;
   --accent: #0f6f6a;       /* deep teal */
-  --accent-2: #b5711c;     /* steppe ochre */
+  --accent-2: #94590f;     /* steppe ochre (4.5:1+ on bg for small text) */
+  --field-line: #857f70;   /* form field border, 3:1+ on surface */
   --focus: #1f5fd1;
   --error: #b3261e;
   --radius: 14px;
@@ -24,6 +25,7 @@
     --line: #2c3340;
     --accent: #4fc1b8;
     --accent-2: #e0a54d;
+    --field-line: #6b7385;
     --focus: #8ab4ff;
     --error: #ff8a80;
   }
@@ -94,6 +96,12 @@ h3 { font-size: 1.15rem; }
   border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer;
 }
 .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.lang-links { margin-left: auto; }
+.lang-links a {
+  display: grid; place-items: center; font: 600 .78rem/1 var(--font-body); letter-spacing: .04em;
+  min-width: 44px; min-height: 36px; padding: 0 .55rem; border-radius: 999px; color: var(--muted); text-decoration: none;
+}
+.lang-links a:hover { background: var(--bg); color: var(--ink); }
 
 .nav-toggle {
   display: none; margin-left: auto; width: 44px; height: 44px;
@@ -177,7 +185,7 @@ section { scroll-margin-top: 5rem; }
 .field label { display: block; font-weight: 600; margin-bottom: .3rem; }
 .field input, .field textarea {
   width: 100%; font: inherit; color: var(--ink); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 10px; padding: .65rem .8rem;
+  border: 1px solid var(--field-line); border-radius: 10px; padding: .65rem .8rem;
 }
 .field [aria-invalid="true"] { border-color: var(--error); }
 .error { color: var(--error); font-size: .9rem; margin: .25rem 0 0; min-height: 1.2em; }

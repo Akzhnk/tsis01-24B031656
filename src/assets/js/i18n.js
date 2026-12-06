@@ -10,7 +10,7 @@ window.I18N = {
       title: "Askarbekkyzy Akzhainak — KBTU студенті | Жеке сайт",
       description: "Askarbekkyzy Akzhainak: KBTU студенті. Білім, пәндер, жобалар, қызығушылықтар және болашақ жоспарлар."
     },
-    ui: { skip: "Мазмұнға өту", menu: "Мәзір" },
+    ui: { skip: "Мазмұнға өту", menu: "Мәзір", home: "Askarbekkyzy Akzhainak — басты бет", mainNav: "Негізгі мәзір", language: "Тіл" },
     person: { name: "Askarbekkyzy Akzhainak", initials: "AA" },
     nav: {
       education: "Білім",
@@ -73,7 +73,7 @@ window.I18N = {
       title: "Askarbekkyzy Akzhainak — студентка KBTU | Личный сайт",
       description: "Askarbekkyzy Akzhainak: студентка KBTU. Образование, предметы, проекты, интересы и планы на будущее."
     },
-    ui: { skip: "Перейти к содержанию", menu: "Меню" },
+    ui: { skip: "Перейти к содержанию", menu: "Меню", home: "Askarbekkyzy Akzhainak — главная", mainNav: "Основное меню", language: "Язык" },
     person: { name: "Askarbekkyzy Akzhainak", initials: "AA" },
     nav: {
       education: "Образование",
@@ -136,7 +136,7 @@ window.I18N = {
       title: "Askarbekkyzy Akzhainak — KBTU student | Personal website",
       description: "Askarbekkyzy Akzhainak: KBTU student. Education, subjects, projects, interests and future plans."
     },
-    ui: { skip: "Skip to content", menu: "Menu" },
+    ui: { skip: "Skip to content", menu: "Menu", home: "Askarbekkyzy Akzhainak — home", mainNav: "Main menu", language: "Language" },
     person: { name: "Askarbekkyzy Akzhainak", initials: "AA" },
     nav: {
       education: "Education",

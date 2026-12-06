@@ -16,6 +16,7 @@ every `data-i18n` key exists in every language; every `<img>` has `alt`; no `htt
 | 3 | 2026-12-06 | 29/29 PASS after agentic-review fixes (commit `b3bb933`) |
 | 4 | 2026-12-06 | 29/29 PASS before refactoring `main.js` |
 | 5 | 2026-12-06 | 29/29 PASS after refactoring `main.js` (behaviour unchanged, see T-24) |
+| 6 | 2026-12-06 | 30/30 PASS after second review fixes (new check: default title/description match kk) |
 
 Browser checks were run by Claude Code in the Claude desktop app's built-in browser (Chromium) against
 `python3 -m http.server` at 375×812 and 1280×800 (T-01 … T-17).

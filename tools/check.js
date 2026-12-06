@@ -51,13 +51,18 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 check('<meta charset="utf-8">', /<meta charset="utf-8">/i.test(html));
 check("viewport meta", /<meta name="viewport"[^>]*width=device-width/i.test(html));
 check("<title> present", /<title>[^<]+<\/title>/i.test(html));
+// Without JavaScript the page still has a meaningful title/description (same as the kk dictionary)
+const rawTitle = (html.match(/<title>([^<]*)<\/title>/i) || [])[1];
+const rawDesc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1];
+check("default <title> and description match kk text", rawTitle === I18N.kk.meta.title && rawDesc === I18N.kk.meta.description,
+  "index.html title/description differ from I18N.kk.meta");
 for (const l of LANGS) check(`button data-testid="lang-${l}"`, html.includes(`data-testid="lang-${l}"`));
 for (const s of ["intro", "education", "subjects", "activities", "projects", "plans", "contact", "privacy"])
   check(`data-section="${s}"`, html.includes(`data-section="${s}"`));
 
 // 3. Every data-i18n key used in HTML exists in every language
 const get = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
-const keys = [...html.matchAll(/data-i18n(?:-list|-cards|-alt)?="([^"]+)"/g)].map(m => m[1]);
+const keys = [...html.matchAll(/data-i18n(?:-list|-cards|-alt|-aria)?="([^"]+)"/g)].map(m => m[1]);
 const missing = [];
 for (const l of LANGS) for (const k of keys) if (get(I18N[l], k) === undefined) missing.push(`${l}:${k}`);
 check("all data-i18n keys exist", missing.length === 0, missing.join(", "));

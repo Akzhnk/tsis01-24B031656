@@ -137,6 +137,10 @@
       var v = get(t, n.getAttribute("data-i18n-alt"));
       if (typeof v === "string") n.setAttribute("alt", v);
     });
+    each("[data-i18n-aria]", function (n) {
+      var v = get(t, n.getAttribute("data-i18n-aria"));
+      if (typeof v === "string") n.setAttribute("aria-label", v);
+    });
   }
 
   function renderDynamicContent(t) {
@@ -205,7 +209,12 @@
       setOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
     nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setOpen(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      /* If focus is inside the mobile menu, move it to the button before the menu hides */
+      if (nav.classList.contains("open") && nav.contains(document.activeElement)) toggle.focus();
+      setOpen(false);
+    });
   }
 
   function setupForm() {
