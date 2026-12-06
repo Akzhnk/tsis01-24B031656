@@ -1,10 +1,48 @@
 # Testing, security and quality
 
+All test cases with results are in [`tests.csv`](tests.csv). Every acceptance criterion AC-01…AC-11 has at least one test.
+
 ## Automated checks
+
+`node tools/check.js` (no dependencies) verifies:
+identical keys/list lengths in kk, ru, en; no empty strings or TODO placeholders; Kazakh-specific letters present;
+`<meta charset="utf-8">`, viewport, `<title>`; `data-testid="lang-kk|ru|en"`; all 8 `data-section` markers;
+every `data-i18n` key exists in every language; every `<img>` has `alt`; no `http://` links; all local links exist; no hard-coded secrets.
+
+| Run | Date | Result |
+| --- | --- | --- |
+| 1 | 2026-12-06 | 25/29 — 4 FAIL, all caused by TODO placeholders for personal content |
+| 2 | 2026-12-06 | 29/29 PASS after real content was added |
+| 3 | 2026-12-06 | 29/29 PASS after agentic-review fixes (commit `b3bb933`) |
+
+Browser checks were run by Claude Code in the Claude desktop app's built-in browser (Chromium) against
+`python3 -m http.server` at 375×812 and 1280×800 (T-01 … T-17).
 
 ## Manual user testing
 
+> TO DO by the student — must be a real session with at least one other person.
+> Record: who (first name or role only), date, device/browser, tasks given, what went wrong, what was fixed.
+
+| Tester | Date | Device / browser | Tasks | Findings | Fix |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
 ## Defects and corrections
+
+| ID | Found by | Defect | Correction | Commit |
+| --- | --- | --- | --- | --- |
+| D-01 | check.js | Placeholder TODO text in all languages | Real content added | "Fill real personal content…" |
+| D-02 | Self-review in browser | Russian page title said «студент» while the role line said «студентка» | Title and description changed to «студентка» | "Fill real personal content…" |
+| D-03 | Agentic review R-01 | Form could build `mailto:undefined` if no address configured | Guard added in `main.js` | `b3bb933` |
+| D-04 | Agentic review R-04 | Sections were fully invisible (opacity 0) until scrolled into view | Start opacity 0.25 | `b3bb933` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
+- **HTTPS:** `.htaccess` redirects HTTP → HTTPS (InfinityFree proxy header `X-Forwarded-Proto`); all links/assets are relative or `https://` (checked by `check.js`). The free SSL certificate for `24b031656.free.nf` must be issued in InfinityFree before upload (to be confirmed in `06_deployment.md`).
+- **Input validation:** name ≥ 2 chars, message ≥ 10 chars, `maxlength` 80/1000; values are URL-encoded into a `mailto:` link; nothing reaches a server. All text is inserted with `textContent`, never `innerHTML`, so no XSS.
+- **Security headers:** `Content-Security-Policy` (self only), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`; `Options -Indexes`.
+- **Secrets:** none exist (no backend, no API keys). Hosting/FTP passwords are never written in the repository.
+- **Authentication:** not used (`has_auth: false`), so no private area and no private photos.
+- **Failure handling:** custom trilingual `404.html`; `<noscript>` notice; `localStorage` errors are caught; unknown `?lang=` falls back safely.
+- **Backup:** source in Git on GitHub (public repo) with tag `v1.0`; `src/` can be re-uploaded at any time.
+- **Browser compatibility:** tested in Chromium only by the AI; Safari/Firefox/phone testing is part of manual testing above.

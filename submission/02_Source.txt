@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/Akzhnk/tsis01-24B031656
+Vibe platform project: https://github.com/Akzhnk/tsis01-24B031656 (Claude Code works directly in this Git repository; there is no separate hosted project page)

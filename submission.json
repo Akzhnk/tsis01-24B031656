@@ -1,17 +1,22 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B031656",
+  "full_name": "Askarbekkyzy Akzhainak",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://24b031656.free.nf",
+  "repo_url": "https://github.com/Akzhnk/tsis01-24B031656",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude Code",
+  "vibe_project_url": "https://github.com/Akzhnk/tsis01-24B031656",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Content is rendered by JavaScript; with JavaScript disabled only a notice is shown",
+    "Contact form uses mailto: and needs an email app on the visitor's device",
+    "InfinityFree free hosting: possible DNS delay up to 72 h and occasional downtime",
+    "Automated browser tests were run in Chromium only"
+  ]
 }

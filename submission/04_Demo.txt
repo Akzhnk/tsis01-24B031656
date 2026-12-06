@@ -1,4 +1,8 @@
-URL: https://
+URL: https://24b031656.free.nf
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: not required (the site has no login)
 Known limitations:
+- Content is rendered by JavaScript; with JavaScript disabled only a notice is shown.
+- Contact form uses mailto: and needs an email app on the visitor's device.
+- InfinityFree free hosting: possible DNS delay up to 72 h and occasional downtime.
+- Automated browser tests were run in Chromium only.

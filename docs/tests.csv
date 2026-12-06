@@ -1,1 +1,18 @@
 test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+T-01,AC-01,language,Open home and click RU,"Russian text, html lang=ru","Russian text, html lang=ru, title in Russian",PASS,2026-12-06,docs/evidence/local-mobile-375-contact-ru.jpg,
+T-02,AC-02,language,Click KK then EN,"Text, title and html lang change to kk then en","kk: Білім / html lang kk; en: Education / html lang en",PASS,2026-12-06,docs/evidence/local-mobile-375-contact-kk.jpg,
+T-03,AC-03,language,Choose EN then reload / reopen site without ?lang,Site opens in English,html lang=en after reopening http://localhost:8123/,PASS,2026-12-06,,
+T-04,AC-04,content,Open education section,"KBTU, major and high school shown","KBTU / SITE Information Systems 3rd year / Joo high school Almaty",PASS,2026-12-06,docs/evidence/local-desktop-1280-intro-en.jpg,
+T-05,AC-05,content,Open subjects section in kk ru en,Each subject has title and description in current language,2 subject cards with translated descriptions,PASS,2026-12-06,,
+T-06,AC-06,form,Click Send with empty fields (RU) then switch to KK,Localized error shown and nothing sent,"RU error 'Введите имя...' then re-translated to KK 'Атыңызды енгізіңіз...'; no request sent",PASS,2026-12-06,,
+T-07,AC-07,form,Enter name 'Test' and a 29-char message and click Send,mailto opens; no error,"Status 'Opening your email app…', no aria-invalid fields",PASS,2026-12-06,,
+T-08,AC-08,responsive,Set viewport 375x812 and measure scrollWidth,No horizontal scroll,scrollWidth 375 = clientWidth 375,PASS,2026-12-06,docs/evidence/local-mobile-375-contact-kk.jpg,
+T-09,AC-08,navigation,At 375 px click menu button then a link,Menu opens and closes after link click,"display none → block (aria-expanded=true) → none after link click",PASS,2026-12-06,,
+T-10,AC-09,accessibility,Check first focusable element and focus styles,Skip link first; visible focus outline,First focusable is .skip-link; :focus-visible outline 3px in CSS,PASS,2026-12-06,,
+T-11,AC-10,content,Read privacy section in kk ru en,States no cookies analytics or server storage,Text present in all 3 languages,PASS,2026-12-06,,
+T-12,AC-11,links,Inspect project link,https and opens in new tab,"target=_blank, rel=noopener noreferrer, https",PASS,2026-12-06,,
+T-13,,automated,Run node tools/check.js,All checks pass,29/29 checks passed,PASS,2026-12-06,,"First run 25/29: TODO placeholders, fixed by adding real content"
+T-14,,performance,Measure resources in browser performance API,No external requests; < 100 KB,0 external requests; 23 KB transferred,PASS,2026-12-06,,
+T-15,,error-handling,Open /404.html,Trilingual 404 page with link home,Page shows kk/ru/en text and home links,PASS,2026-12-06,,
+T-16,,security,Search repo for secrets and http:// assets (check.js),None found,No secrets; no http:// links,PASS,2026-12-06,,
+T-17,,navigation,Open every header link at 375 px,All sections filled and reachable,8/8 data-sections contain text,PASS,2026-12-06,,
