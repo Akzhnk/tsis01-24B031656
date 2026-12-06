@@ -32,6 +32,13 @@ python3 -m http.server 8123 --directory src
 node tools/check.js
 ```
 
+Build submission files (pandoc + Chrome, `pip install python-pptx`):
+
+```bash
+python3 tools/build_pdfs.py   # submission/01_Report.pdf, 03_AI_Evidence.pdf
+python3 tools/build_pptx.py   # submission/05_presentation.pptx
+```
+
 Deploy: upload the **contents** of `src/` (including `.htaccess`) into `htdocs/` with the
 InfinityFree File Manager or FTP. See `docs/06_deployment.md`.
 
@@ -47,6 +54,8 @@ src/                  website, uploaded as-is to htdocs/
   assets/js/main.js   language switching, rendering, mobile menu, form validation
   assets/img/         favicon
 tools/check.js        automated static checks (keys, markers, links, secrets)
+tools/build_pdfs.py   builds the report and AI-evidence PDFs from docs/ and ai/
+tools/build_pptx.py   builds the presentation
 docs/                 requirements, privacy, design, testing, review, deployment, reflection
 docs/diagrams/        Mermaid sources, sitemap, wireframes
 docs/evidence/        initial prompt, first output, screenshots
