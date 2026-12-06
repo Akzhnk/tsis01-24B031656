@@ -1,26 +1,30 @@
+/*
+ * Site behaviour: language switching (kk / ru / en), mobile menu,
+ * contact form validation (mailto:) and the scroll reveal animation.
+ * All text is inserted with textContent, never innerHTML.
+ */
 (function () {
   "use strict";
 
+  /* ---------- Constants and state ---------- */
+
   var LANGS = ["kk", "ru", "en"];
+  var DEFAULT_LANG = "kk";
   var STORAGE_KEY = "site-lang";
   var dict = window.I18N || {};
+  var currentLang = DEFAULT_LANG;
 
+  /* ---------- Small helpers ---------- */
+
+  /* Read a nested value by dotted path, e.g. get(t, "form.errName") */
   function get(obj, path) {
     return path.split(".").reduce(function (o, k) {
       return o == null ? undefined : o[k];
     }, obj);
   }
 
-  /* Pick language: ?lang= in URL > saved choice > browser language > kk */
-  function initialLang() {
-    var fromUrl = new URLSearchParams(location.search).get("lang");
-    if (LANGS.indexOf(fromUrl) !== -1) return fromUrl;
-    var saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage blocked */ }
-    if (LANGS.indexOf(saved) !== -1) return saved;
-    var nav = (navigator.language || "").slice(0, 2).toLowerCase();
-    if (LANGS.indexOf(nav) !== -1) return nav;
-    return "kk";
+  function isSupported(lang) {
+    return LANGS.indexOf(lang) !== -1;
   }
 
   function el(tag, cls, text) {
@@ -30,27 +34,76 @@
     return n;
   }
 
+  function each(selector, fn) {
+    document.querySelectorAll(selector).forEach(fn);
+  }
+
+  /* Opens in a new tab without giving the new page access to this one */
+  function makeExternal(a) {
+    a.rel = "noopener noreferrer";
+    a.target = "_blank";
+  }
+
+  function readSavedLang() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; /* storage blocked */ }
+  }
+
+  function saveLang(lang) {
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- Choosing the language ---------- */
+
+  /* Priority: ?lang= in URL > saved choice > browser language > kk */
+  function initialLang() {
+    var candidates = [
+      new URLSearchParams(location.search).get("lang"),
+      readSavedLang(),
+      (navigator.language || "").slice(0, 2).toLowerCase()
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (isSupported(candidates[i])) return candidates[i];
+    }
+    return DEFAULT_LANG;
+  }
+
+  /* ---------- Rendering lists, cards and links ---------- */
+
   function renderList(node, items) {
     node.textContent = "";
-    (items || []).forEach(function (t) { node.appendChild(el("li", null, t)); });
+    (items || []).forEach(function (text) {
+      node.appendChild(el("li", null, text));
+    });
+  }
+
+  function renderCard(item) {
+    var li = el("li", "card");
+    li.appendChild(el("h3", null, item.title));
+    if (item.meta) li.appendChild(el("p", "card-meta", item.meta));
+    if (item.text) li.appendChild(el("p", null, item.text));
+    if (item.link && /^https:\/\//.test(item.link)) { /* only https links are shown */
+      var a = el("a", "card-link", item.linkLabel || item.link);
+      a.href = item.link;
+      makeExternal(a);
+      li.appendChild(a);
+    }
+    return li;
   }
 
   function renderCards(node, items) {
     node.textContent = "";
-    (items || []).forEach(function (it) {
-      var li = el("li", "card");
-      li.appendChild(el("h3", null, it.title));
-      if (it.meta) li.appendChild(el("p", "card-meta", it.meta));
-      if (it.text) li.appendChild(el("p", null, it.text));
-      if (it.link && /^https:\/\//.test(it.link)) {
-        var a = el("a", "card-link", it.linkLabel || it.link);
-        a.href = it.link;
-        a.rel = "noopener noreferrer";
-        a.target = "_blank";
-        li.appendChild(a);
-      }
-      node.appendChild(li);
+    (items || []).forEach(function (item) {
+      node.appendChild(renderCard(item));
     });
+  }
+
+  function linkItem(text, href, external) {
+    var li = el("li");
+    var a = el("a", null, text);
+    a.href = href;
+    if (external) makeExternal(a);
+    li.appendChild(a);
+    return li;
   }
 
   function renderContactLinks(t) {
@@ -59,63 +112,81 @@
     ul.textContent = "";
     var links = window.CONTACT_LINKS || {};
     if (links.email) {
-      var li = el("li"), a = el("a", null, t.contact.email + ": " + links.email);
-      a.href = "mailto:" + links.email;
-      li.appendChild(a); ul.appendChild(li);
+      ul.appendChild(linkItem(t.contact.email + ": " + links.email, "mailto:" + links.email, false));
     }
     if (links.github) {
-      var li2 = el("li"), a2 = el("a", null, t.contact.github);
-      a2.href = links.github; a2.rel = "noopener noreferrer"; a2.target = "_blank";
-      li2.appendChild(a2); ul.appendChild(li2);
+      ul.appendChild(linkItem(t.contact.github, links.github, true));
     }
   }
 
-  var currentLang = "kk";
+  /* ---------- Applying a language ---------- */
 
-  function applyLang(lang) {
-    var t = dict[lang];
-    if (!t) return;
-    currentLang = lang;
+  function updateDocumentMeta(lang, t) {
     document.documentElement.lang = lang;
     document.title = t.meta.title;
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", t.meta.description);
+  }
 
-    document.querySelectorAll("[data-i18n]").forEach(function (n) {
+  function translateStaticText(t) {
+    each("[data-i18n]", function (n) {
       var v = get(t, n.getAttribute("data-i18n"));
       if (typeof v === "string") n.textContent = v;
     });
-    document.querySelectorAll("[data-i18n-alt]").forEach(function (n) {
+    each("[data-i18n-alt]", function (n) {
       var v = get(t, n.getAttribute("data-i18n-alt"));
       if (typeof v === "string") n.setAttribute("alt", v);
     });
-    document.querySelectorAll("[data-i18n-list]").forEach(function (n) {
+  }
+
+  function renderDynamicContent(t) {
+    each("[data-i18n-list]", function (n) {
       renderList(n, get(t, n.getAttribute("data-i18n-list")));
     });
-    document.querySelectorAll("[data-i18n-cards]").forEach(function (n) {
+    each("[data-i18n-cards]", function (n) {
       renderCards(n, get(t, n.getAttribute("data-i18n-cards")));
     });
     renderContactLinks(t);
+  }
 
-    document.querySelectorAll("[data-lang]").forEach(function (b) {
+  function updateControls(lang, t) {
+    each("[data-lang]", function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
     var toggle = document.querySelector(".nav-toggle");
     if (toggle) toggle.setAttribute("aria-label", t.ui.menu);
+  }
 
-    /* Re-show validation messages in the new language if they are visible */
-    document.querySelectorAll(".error[data-err]").forEach(function (p) {
+  /* Re-show validation messages in the new language if they are visible */
+  function retranslateErrors(t) {
+    each(".error[data-err]", function (p) {
       p.textContent = get(t, p.getAttribute("data-err")) || "";
     });
+  }
 
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+  function rememberLang(lang) {
+    saveLang(lang);
     var url = new URL(location.href);
     url.searchParams.set("lang", lang);
     history.replaceState(null, "", url);
   }
 
+  function applyLang(lang) {
+    var t = dict[lang];
+    if (!t) return;
+    currentLang = lang;
+    updateDocumentMeta(lang, t);
+    translateStaticText(t);
+    renderDynamicContent(t);
+    updateControls(lang, t);
+    retranslateErrors(t);
+    rememberLang(lang);
+  }
+
+  /* ---------- Setup ---------- */
+
   function setupLangButtons() {
-    document.querySelectorAll("[data-lang]").forEach(function (b) {
+    each("[data-lang]", function (b) {
       b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
     });
   }
@@ -124,14 +195,17 @@
     var toggle = document.querySelector(".nav-toggle");
     var nav = document.getElementById("site-nav");
     if (!toggle || !nav) return;
-    function close() { toggle.setAttribute("aria-expanded", "false"); nav.classList.remove("open"); }
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("open", open);
+    }
+
     toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      nav.classList.toggle("open", !open);
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
-    nav.addEventListener("click", function (e) { if (e.target.tagName === "A") close(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   }
 
   function setupForm() {
@@ -139,6 +213,13 @@
     if (!form) return;
     var status = document.getElementById("cf-status");
 
+    /* Each field: minimum trimmed length and the error message key */
+    var rules = [
+      { input: form.elements.name, min: 2, errKey: "form.errName" },
+      { input: form.elements.message, min: 10, errKey: "form.errMessage" }
+    ];
+
+    /* key = message key to show, or null to clear the error */
     function setError(input, key) {
       var p = document.getElementById(input.id + "-err");
       if (key) {
@@ -152,14 +233,26 @@
       }
     }
 
+    /* Checks every field (so all errors show at once); returns true if all valid */
+    function validate() {
+      var ok = true;
+      rules.forEach(function (r) {
+        var valid = r.input.value.trim().length >= r.min;
+        setError(r.input, valid ? null : r.errKey);
+        if (!valid) ok = false;
+      });
+      return ok;
+    }
+
+    function buildMailto(to, name, message) {
+      return "mailto:" + encodeURIComponent(to) +
+        "?subject=" + encodeURIComponent("Website: " + name) +
+        "&body=" + encodeURIComponent(message);
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.elements.name, msg = form.elements.message;
-      var nameVal = name.value.trim(), msgVal = msg.value.trim();
-      var ok = true;
-      if (nameVal.length < 2) { setError(name, "form.errName"); ok = false; } else setError(name, null);
-      if (msgVal.length < 10) { setError(msg, "form.errMessage"); ok = false; } else setError(msg, null);
-      if (!ok) {
+      if (!validate()) {
         status.textContent = "";
         form.querySelector('[aria-invalid="true"]').focus();
         return;
@@ -167,23 +260,23 @@
       var to = (window.CONTACT_LINKS || {}).email;
       if (!to) return; /* no public address configured: never build a broken mailto: */
       status.textContent = get(dict[currentLang], "form.ok");
-      var href = "mailto:" + encodeURIComponent(to) +
-        "?subject=" + encodeURIComponent("Website: " + nameVal) +
-        "&body=" + encodeURIComponent(msgVal);
-      window.location.href = href;
+      window.location.href = buildMailto(to, form.elements.name.value.trim(), form.elements.message.value.trim());
     });
   }
 
   function setupReveal() {
     var items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || reduceMotion) {
       items.forEach(function (n) { n.classList.add("visible"); });
       return;
     }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
       });
     }, { rootMargin: "0px 0px -10% 0px" });
     items.forEach(function (n) { io.observe(n); });

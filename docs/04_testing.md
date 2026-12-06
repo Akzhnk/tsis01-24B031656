@@ -14,6 +14,8 @@ every `data-i18n` key exists in every language; every `<img>` has `alt`; no `htt
 | 1 | 2026-12-06 | 25/29 — 4 FAIL, all caused by TODO placeholders for personal content |
 | 2 | 2026-12-06 | 29/29 PASS after real content was added |
 | 3 | 2026-12-06 | 29/29 PASS after agentic-review fixes (commit `b3bb933`) |
+| 4 | 2026-12-06 | 29/29 PASS before refactoring `main.js` |
+| 5 | 2026-12-06 | 29/29 PASS after refactoring `main.js` (behaviour unchanged, see T-24) |
 
 Browser checks were run by Claude Code in the Claude desktop app's built-in browser (Chromium) against
 `python3 -m http.server` at 375×812 and 1280×800 (T-01 … T-17).
