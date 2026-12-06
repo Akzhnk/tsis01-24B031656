@@ -1,0 +1,21 @@
+# Serve all text as UTF-8 (Kazakh and Cyrillic characters)
+AddDefaultCharset UTF-8
+
+# Friendly 404 page
+ErrorDocument 404 /404.html
+
+# Force HTTPS (InfinityFree sits behind a proxy, so check X-Forwarded-Proto)
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# No directory listings
+Options -Indexes
