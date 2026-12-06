@@ -7,11 +7,11 @@
 window.I18N = {
   kk: {
     meta: {
-      title: "TODO_NAME — KBTU студенті | Жеке сайт",
-      description: "TODO_NAME: KBTU студенті. Білім, пәндер, жобалар, қызығушылықтар және болашақ жоспарлар."
+      title: "Askarbekkyzy Akzhainak — KBTU студенті | Жеке сайт",
+      description: "Askarbekkyzy Akzhainak: KBTU студенті. Білім, пәндер, жобалар, қызығушылықтар және болашақ жоспарлар."
     },
     ui: { skip: "Мазмұнға өту", menu: "Мәзір" },
-    person: { name: "TODO_NAME", initials: "TODO" },
+    person: { name: "Askarbekkyzy Akzhainak", initials: "AA" },
     nav: {
       education: "Білім",
       subjects: "Өткен пәндер",
@@ -22,30 +22,30 @@ window.I18N = {
     },
     intro: {
       eyebrow: "Сәлем, мен —",
-      role: "TODO_ROLE_KK",
-      text: "TODO_INTRO_KK",
-      tags: ["TODO"]
+      role: "KBTU, Ақпараттық жүйелер, 3-курс студенті",
+      text: "Мен Қазақстан-Британ техникалық университетінде (SITE мектебі) Ақпараттық жүйелер бағытында оқимын. Сурет салғанды ұнатамын, Student Excellence ұйымын басқарамын және бірінші курс студенттеріне тәлімгер боламын.",
+      tags: ["Ақпараттық жүйелер", "Сурет салу", "Тәлімгерлік"]
     },
     education: {
       items: [
-        { title: "Қазақстан-Британ техникалық университеті (KBTU)", meta: "TODO_YEARS", text: "TODO_MAJOR_KK" },
-        { title: "TODO_SCHOOL_KK", meta: "TODO_YEARS", text: "TODO_SCHOOL_TEXT_KK" }
+        { title: "Қазақстан-Британ техникалық университеті (KBTU)", meta: "3-курс", text: "Ақпараттық технологиялар және инженерия мектебі (SITE), «Ақпараттық жүйелер» бағыты, 3-курс." },
+        { title: "Joo high school, Алматы", text: "KBTU-ға түскенге дейін оқыған мектебім." }
       ]
     },
     subjects: {
       note: "KBTU-да өткен пәндердің бір бөлігі.",
-      items: [ { title: "TODO", text: "TODO" } ]
+      items: [ { title: "Programming Principles 1", text: "Бағдарламалаудың негіздері: айнымалылар, шарттар, циклдар және функциялар." }, { title: "Programming Principles 2", text: "Бағдарламалауды жалғастыру: күрделірек есептер және кодты құрылымдау." } ]
     },
     activities: {
       hobbiesTitle: "Хоббилер",
       achievementsTitle: "Жетістіктер",
       extraTitle: "Сабақтан тыс іс-шаралар",
-      hobbies: ["TODO"],
-      achievements: ["TODO"],
-      extra: ["TODO"]
+      hobbies: ["Сурет салу"],
+      achievements: ["Student Excellence ұйымының президенті"],
+      extra: ["Бірінші курс студенттеріне тәлімгерлік"]
     },
-    projects: { items: [ { title: "TODO", text: "TODO" } ] },
-    plans: { text: "TODO_PLANS_KK", items: ["TODO"] },
+    projects: { items: [ { title: "Осы жеке сайт", text: "Үш тілді (қазақ, орыс, ағылшын) жеке сайт: HTML, CSS, JavaScript. талаптар, UML, тестілеу және InfinityFree-ге жариялау.", link: "https://github.com/Akzhnk/tsis01-24B031656", linkLabel: "GitHub репозиторийі" } ] },
+    plans: { text: "Бакалавриатты аяқтағаннан кейін магистратурада оқуды жоспарлап отырмын.", items: ["Магистратураға түсу", "Ақпараттық жүйелер саласында тәжірибе жинау"] },
     contact: {
       text: "Маған төмендегі сілтемелер арқылы немесе форма арқылы жаза аласыз.",
       email: "Email",
@@ -64,16 +64,16 @@ window.I18N = {
       title: "Құпиялылық",
       text: "Бұл сайт cookie файлдарын, аналитиканы немесе трекерлерді қолданбайды. Форма деректері серверге жіберілмейді — олар тек сіздің пошта бағдарламаңызда ашылады. Таңдалған тіл тек браузеріңізде (localStorage) сақталады. Телефон нөмірі, мекенжай және бағалар әдейі жарияланбаған."
     },
-    footer: { text: "© 2026 TODO_NAME. Қолмен және AI көмегімен жасалған.", top: "Жоғарыға" }
+    footer: { text: "© 2026 Askarbekkyzy Akzhainak. Қолмен және AI көмегімен жасалған.", top: "Жоғарыға" }
   },
 
   ru: {
     meta: {
-      title: "TODO_NAME — студент KBTU | Личный сайт",
-      description: "TODO_NAME: студент KBTU. Образование, предметы, проекты, интересы и планы на будущее."
+      title: "Askarbekkyzy Akzhainak — студентка KBTU | Личный сайт",
+      description: "Askarbekkyzy Akzhainak: студентка KBTU. Образование, предметы, проекты, интересы и планы на будущее."
     },
     ui: { skip: "Перейти к содержанию", menu: "Меню" },
-    person: { name: "TODO_NAME", initials: "TODO" },
+    person: { name: "Askarbekkyzy Akzhainak", initials: "AA" },
     nav: {
       education: "Образование",
       subjects: "Пройденные предметы",
@@ -84,30 +84,30 @@ window.I18N = {
     },
     intro: {
       eyebrow: "Привет, я —",
-      role: "TODO_ROLE_RU",
-      text: "TODO_INTRO_RU",
-      tags: ["TODO"]
+      role: "Студентка 3 курса KBTU, Информационные системы",
+      text: "Я учусь в Казахстанско-Британском техническом университете (школа SITE) по направлению «Информационные системы». Люблю рисовать, руковожу организацией Student Excellence и помогаю первокурсникам как ментор.",
+      tags: ["Информационные системы", "Рисование", "Менторство"]
     },
     education: {
       items: [
-        { title: "Казахстанско-Британский технический университет (KBTU)", meta: "TODO_YEARS", text: "TODO_MAJOR_RU" },
-        { title: "TODO_SCHOOL_RU", meta: "TODO_YEARS", text: "TODO_SCHOOL_TEXT_RU" }
+        { title: "Казахстанско-Британский технический университет (KBTU)", meta: "3 курс", text: "Школа информационных технологий и инженерии (SITE), направление «Информационные системы», 3 курс." },
+        { title: "Joo high school, Алматы", text: "Школа, в которой я училась до поступления в KBTU." }
       ]
     },
     subjects: {
       note: "Часть предметов, пройденных в KBTU.",
-      items: [ { title: "TODO", text: "TODO" } ]
+      items: [ { title: "Programming Principles 1", text: "Основы программирования: переменные, условия, циклы и функции." }, { title: "Programming Principles 2", text: "Продолжение курса программирования: более сложные задачи и структурирование кода." } ]
     },
     activities: {
       hobbiesTitle: "Хобби",
       achievementsTitle: "Достижения",
       extraTitle: "Внеучебная деятельность",
-      hobbies: ["TODO"],
-      achievements: ["TODO"],
-      extra: ["TODO"]
+      hobbies: ["Рисование"],
+      achievements: ["Президент организации Student Excellence"],
+      extra: ["Менторство для первокурсников"]
     },
-    projects: { items: [ { title: "TODO", text: "TODO" } ] },
-    plans: { text: "TODO_PLANS_RU", items: ["TODO"] },
+    projects: { items: [ { title: "Этот личный сайт", text: "Трёхъязычный (казахский, русский, английский) личный сайт на HTML, CSS и JavaScript: требования, UML, тестирование и публикация на InfinityFree.", link: "https://github.com/Akzhnk/tsis01-24B031656", linkLabel: "Репозиторий на GitHub" } ] },
+    plans: { text: "После бакалавриата я планирую поступить в магистратуру.", items: ["Поступить в магистратуру", "Получить практический опыт в сфере информационных систем"] },
     contact: {
       text: "Мне можно написать по ссылкам ниже или через форму.",
       email: "Email",
@@ -126,16 +126,16 @@ window.I18N = {
       title: "Конфиденциальность",
       text: "Сайт не использует cookie, аналитику или трекеры. Данные формы не отправляются на сервер — они только открываются в вашем почтовом приложении. Выбранный язык хранится только в вашем браузере (localStorage). Номер телефона, адрес и оценки намеренно не публикуются."
     },
-    footer: { text: "© 2026 TODO_NAME. Сделано вручную и с помощью ИИ.", top: "Наверх" }
+    footer: { text: "© 2026 Askarbekkyzy Akzhainak. Сделано вручную и с помощью ИИ.", top: "Наверх" }
   },
 
   en: {
     meta: {
-      title: "TODO_NAME — KBTU student | Personal website",
-      description: "TODO_NAME: KBTU student. Education, subjects, projects, interests and future plans."
+      title: "Askarbekkyzy Akzhainak — KBTU student | Personal website",
+      description: "Askarbekkyzy Akzhainak: KBTU student. Education, subjects, projects, interests and future plans."
     },
     ui: { skip: "Skip to content", menu: "Menu" },
-    person: { name: "TODO_NAME", initials: "TODO" },
+    person: { name: "Askarbekkyzy Akzhainak", initials: "AA" },
     nav: {
       education: "Education",
       subjects: "Completed subjects",
@@ -146,30 +146,30 @@ window.I18N = {
     },
     intro: {
       eyebrow: "Hi, I am",
-      role: "TODO_ROLE_EN",
-      text: "TODO_INTRO_EN",
-      tags: ["TODO"]
+      role: "3rd-year Information Systems student at KBTU",
+      text: "I study Information Systems at the Kazakh-British Technical University (School of IT and Engineering, SITE). I love drawing, I lead the Student Excellence organization, and I mentor first-year students.",
+      tags: ["Information Systems", "Drawing", "Mentoring"]
     },
     education: {
       items: [
-        { title: "Kazakh-British Technical University (KBTU)", meta: "TODO_YEARS", text: "TODO_MAJOR_EN" },
-        { title: "TODO_SCHOOL_EN", meta: "TODO_YEARS", text: "TODO_SCHOOL_TEXT_EN" }
+        { title: "Kazakh-British Technical University (KBTU)", meta: "3rd year", text: "School of Information Technology and Engineering (SITE), Information Systems, 3rd year." },
+        { title: "Joo high school, Almaty", text: "The school I attended before entering KBTU." }
       ]
     },
     subjects: {
       note: "A selection of subjects I have completed at KBTU.",
-      items: [ { title: "TODO", text: "TODO" } ]
+      items: [ { title: "Programming Principles 1", text: "Programming fundamentals: variables, conditions, loops and functions." }, { title: "Programming Principles 2", text: "Continuation of programming: harder problems and structuring code." } ]
     },
     activities: {
       hobbiesTitle: "Hobbies",
       achievementsTitle: "Achievements",
       extraTitle: "Extracurricular",
-      hobbies: ["TODO"],
-      achievements: ["TODO"],
-      extra: ["TODO"]
+      hobbies: ["Drawing"],
+      achievements: ["President of Student Excellence"],
+      extra: ["Mentor for first-year students"]
     },
-    projects: { items: [ { title: "TODO", text: "TODO" } ] },
-    plans: { text: "TODO_PLANS_EN", items: ["TODO"] },
+    projects: { items: [ { title: "This personal website", text: "A trilingual (Kazakh, Russian, English) personal site in HTML, CSS and JavaScript: requirements, UML, testing and deployment on InfinityFree.", link: "https://github.com/Akzhnk/tsis01-24B031656", linkLabel: "GitHub repository" } ] },
+    plans: { text: "After my bachelor's degree I plan to continue with a master's degree.", items: ["Enter a master's programme", "Gain practical experience in information systems"] },
     contact: {
       text: "You can reach me through the links below or with the form.",
       email: "Email",
@@ -188,12 +188,12 @@ window.I18N = {
       title: "Privacy",
       text: "This site uses no cookies, analytics or trackers. Form data is never sent to a server — it only opens in your own email app. Your chosen language is stored only in your browser (localStorage). Phone number, address and grades are intentionally not published."
     },
-    footer: { text: "© 2026 TODO_NAME. Built by hand with AI assistance.", top: "Back to top" }
+    footer: { text: "© 2026 Askarbekkyzy Akzhainak. Built by hand with AI assistance.", top: "Back to top" }
   }
 };
 
 /* Non-translated contact links. Only public, safe-to-share addresses. */
 window.CONTACT_LINKS = {
-  email: "TODO_EMAIL",
+  email: "Ak_Askarbekkyzy@kbtu.kz",
   github: "https://github.com/Akzhnk"
 };
