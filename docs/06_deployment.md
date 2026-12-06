@@ -13,7 +13,7 @@ https://24b031656.free.nf
 
 ## Release tag
 
-`v1.0` — tag on the final commit of 2026-12-06 (the one that adds this line). A commit cannot contain its own hash, so the full 40-character SHA is shown by `git rev-parse v1.0` on GitHub/locally and is the one submitted in the MS Form.
+`v1.0` — tag on the final commit of 2026-12-06 (the latest commit on `main` at submission). A commit cannot contain its own hash, so the full 40-character SHA is shown by `git rev-parse v1.0` on GitHub/locally and is the one submitted in the MS Form.
 
 ## Launch date
 
