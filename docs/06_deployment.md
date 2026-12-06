@@ -13,7 +13,7 @@ https://24b031656.free.nf
 
 ## Release tag
 
-`v1.0` — full commit SHA: *(fill in from `git rev-parse v1.0`)*
+`v1.0` — tag on the final commit of 2026-12-06 (the one that adds this line). A commit cannot contain its own hash, so the full 40-character SHA is shown by `git rev-parse v1.0` on GitHub/locally and is the one submitted in the MS Form.
 
 ## Launch date
 
@@ -58,6 +58,8 @@ site file returned 404 (checked twice from the browser). Fix: opened `htdocs` it
 The portrait was added and uploaded the same way (Upload & Unzip into `/htdocs`). The re-test showed old content, because InfinityFree serves every file with `Cache-Control: max-age=2592000` (30 days). Fixed with versioned asset URLs (`?v=2`) and `Cache-Control: no-cache` for HTML in `.htaccess`; confirmed with response headers and a fresh load (T-23).
 
 After the refactoring (T-24) and the second review (R-06..R-12), the site was uploaded again the same way with assets at `?v=4` (commit `c738dfd`). Live check on 2026-12-06: page loads `style.css/i18n.js/main.js?v=4`; kk/ru/en switch `html lang`, translated aria-labels and photo alt; raw HTML title is the Kazakh title; `/does-not-exist` returns 404 with the ҚАЗ/РУС/ENG links; CSP present; HTML `Cache-Control: no-cache`.
+
+After the manual test (D-06, header fix) the site was uploaded a third time with assets at `?v=5` (commit `d649a2b`). Live check on 2026-12-06: server HTML references `style.css?v=5`, Kazakh raw title, `no-cache` and CSP headers; in kk/ru/en the header shows the menu button at 375 and 1000 px and one line with the full name at 1440 px; no horizontal scroll. Note: one browser that had loaded the very first version (before the `no-cache` header existed) still showed that old cached page until the URL changed; such visitors get the new version after a reload with a new URL or when their 30-day cache expires.
 
 ## Hosting limitations
 
