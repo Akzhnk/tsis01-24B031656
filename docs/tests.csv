@@ -16,3 +16,7 @@ T-14,,performance,Measure resources in browser performance API,No external reque
 T-15,,error-handling,Open /404.html,Trilingual 404 page with link home,Page shows kk/ru/en text and home links,PASS,2026-12-06,,
 T-16,,security,Search repo for secrets and http:// assets (check.js),None found,No secrets; no http:// links,PASS,2026-12-06,,
 T-17,,navigation,Open every header link at 375 px,All sections filled and reachable,8/8 data-sections contain text,PASS,2026-12-06,,
+T-18,,deployed,Open http://24b031656.free.nf/,Redirect to https and site loads,Ended at https://24b031656.free.nf/ with our page,PASS,2026-12-06,docs/evidence/hosted-mobile-375-kk.jpg,"First attempt FAIL: files not in /htdocs (default page shown); fixed by uploading into /htdocs"
+T-19,AC-02,deployed,On live site click RU EN KK,Text and html lang change,ru/en/kk all correct; Kazakh letters render,PASS,2026-12-06,docs/evidence/hosted-mobile-375-kk.jpg,
+T-20,AC-08,deployed,Live site at 375x812,No horizontal scroll,scrollWidth 375,PASS,2026-12-06,docs/evidence/hosted-mobile-375-kk.jpg,
+T-21,,deployed,Fetch all assets and /does-not-exist on live site,Assets 200; custom 404,"All 200; 404 shows trilingual page; CSP header present",PASS,2026-12-06,,

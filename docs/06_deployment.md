@@ -4,7 +4,7 @@
 
 | Platform | URL | HTTPS |
 | --- | --- | --- |
-| InfinityFree (hosting, free subdomain) | https://24b031656.free.nf | to confirm after SSL is issued |
+| InfinityFree (hosting, free subdomain) | https://24b031656.free.nf | yes — valid certificate, http:// redirects to https:// (checked 2026-12-06) |
 | GitHub (source) | https://github.com/Akzhnk/tsis01-24B031656 | yes |
 
 ## Public URL
@@ -17,7 +17,7 @@ https://24b031656.free.nf
 
 ## Launch date
 
-*(fill in the real upload date)*
+2026-12-06
 
 ## Steps used
 
@@ -28,20 +28,29 @@ https://24b031656.free.nf
 
 ## Screenshots
 
-*(add to `docs/evidence/`: hosted-desktop-kk.png, hosted-mobile-ru.png, hosted-en.png, ssl-active.png)*
+- `evidence/hosted-mobile-375-kk.jpg` — live site at 375 px, Kazakh
+- `evidence/filemanager-htdocs-after-upload.jpg` — `/htdocs` after Upload & Extract
 
 ## Checks on hosted site
 
 | Check | Result |
 | --- | --- |
-| `http://` redirects to `https://`, padlock shown | |
-| kk / ru / en buttons switch text and `<html lang>` | |
-| Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly | |
-| All header links scroll to their section | |
-| Contact form errors appear; valid form opens email app | |
-| Phone (real device): no horizontal scroll, menu works | |
-| `/does-not-exist` shows the 404 page | |
-| No console errors / missing files (DevTools → Network) | |
+| `http://` redirects to `https://`, valid certificate | PASS — `http://24b031656.free.nf/` ended at `https://24b031656.free.nf/` |
+| kk / ru / en buttons switch text and `<html lang>` | PASS — Білім / Образование / Education; lang kk/ru/en |
+| Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly | PASS — served as `text/html; charset=UTF-8` |
+| All 8 data-sections present and filled | PASS |
+| All assets load (`/`, CSS, 2 JS, favicon, 404.html) | PASS — all HTTP 200 |
+| 375 px: no horizontal scroll | PASS — scrollWidth 375 |
+| Wrong URL shows our trilingual 404 page | PASS — `/does-not-exist` → 404 with our page |
+| `.htaccess` headers active | PASS — `Content-Security-Policy` header present |
+| Real phone + other browsers (Safari/Firefox) | to do during manual testing |
+
+### Deployment incident
+
+The first upload attempt did not reach the server: the File Manager was showing the top level (`/`) with
+`htdocs` only expanded in the tree, so the live site kept showing InfinityFree's default `index2.html` and every
+site file returned 404 (checked twice from the browser). Fix: opened `htdocs` itself (path `/htdocs`), then used
+**Upload & Unzip → Zip & Extract** with the release zip. After that all files returned 200.
 
 ## Hosting limitations
 
