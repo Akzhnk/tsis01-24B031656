@@ -29,6 +29,7 @@ https://24b031656.free.nf
 ## Screenshots
 
 - `evidence/hosted-mobile-375-kk.jpg` — live site at 375 px, Kazakh
+- `evidence/hosted-mobile-375-kk-photo.jpg` — live site with portrait (update of 2026-12-06)
 - `evidence/filemanager-htdocs-after-upload.jpg` — `/htdocs` after Upload & Extract
 
 ## Checks on hosted site
@@ -52,9 +53,14 @@ The first upload attempt did not reach the server: the File Manager was showing 
 site file returned 404 (checked twice from the browser). Fix: opened `htdocs` itself (path `/htdocs`), then used
 **Upload & Unzip → Zip & Extract** with the release zip. After that all files returned 200.
 
+### Update: portrait photo and caching fix
+
+The portrait was added and uploaded the same way (Upload & Unzip into `/htdocs`). The re-test showed old content, because InfinityFree serves every file with `Cache-Control: max-age=2592000` (30 days). Fixed with versioned asset URLs (`?v=2`) and `Cache-Control: no-cache` for HTML in `.htaccess`; confirmed with response headers and a fresh load (T-23).
+
 ## Hosting limitations
 
 - InfinityFree free plan: new domains can take up to 72 h to resolve everywhere (DNS caching).
 - No outgoing PHP mail on the free plan (why the form uses `mailto:`).
 - Occasional free-host downtime / resource limits; InfinityFree may inject nothing into pages, but the dashboard shows ads.
+- InfinityFree caches files for 30 days by default; bump `?v=N` in `index.html` whenever CSS/JS change.
 - `mod_headers` headers in `.htaccess` may be ignored if the module is unavailable on the server.

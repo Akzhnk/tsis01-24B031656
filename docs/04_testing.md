@@ -34,6 +34,7 @@ Browser checks were run by Claude Code in the Claude desktop app's built-in brow
 | D-01 | check.js | Placeholder TODO text in all languages | Real content added | "Fill real personal content…" |
 | D-02 | Self-review in browser | Russian page title said «студент» while the role line said «студентка» | Title and description changed to «студентка» | "Fill real personal content…" |
 | D-03 | Agentic review R-01 | Form could build `mailto:undefined` if no address configured | Guard added in `main.js` | `b3bb933` |
+| D-05 | Hosted re-test after adding the photo | Visitors kept old HTML/JS: InfinityFree sends `Cache-Control: max-age=2592000` (30 days), so the photo's alt text stayed English in RU/KK | `?v=2` on CSS/JS links and `Cache-Control: no-cache` for `.html` in `.htaccess`; re-tested: alt text correct in all 3 languages | "Fix stale caching…" |
 | D-04 | Agentic review R-04 | Sections were fully invisible (opacity 0) until scrolled into view | Start opacity 0.25 | `b3bb933` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
