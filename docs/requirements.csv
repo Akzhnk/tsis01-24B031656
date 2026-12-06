@@ -1,1 +1,38 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch between Kazakh Russian and English on every main page,high,1
+FR-02,FR,,Home section shows a short introduction with name and role,high,1
+FR-03,FR,,Education section shows KBTU the major and the previous high school,high,1
+FR-04,FR,,Subjects section lists completed subjects with accurate short descriptions,high,1
+FR-05,FR,,Activities section lists hobbies achievements and extracurricular activities,medium,1
+FR-06,FR,,Projects section shows projects or evidence of skills with safe https links,medium,2
+FR-07,FR,,Plans section describes future study or career plans,medium,1
+FR-08,FR,,Contact section offers public links and a form with validation that sends no data to a server,high,2
+FR-09,FR,,Privacy section explains what data the site does and does not collect,high,1
+FR-10,FR,,Chosen language is remembered on the next visit and can be set with ?lang=,low,2
+NFR-01,NFR,,Responsiveness: no horizontal scrolling at 375 px and layout works up to 1440 px,high,1
+NFR-02,NFR,,Usability: every section reachable from the header in one click,high,1
+NFR-03,NFR,,Accessibility: semantic landmarks skip link visible focus alt text and keyboard-only use,high,2
+NFR-04,NFR,,Privacy: no phone number address grades documents cookies analytics or trackers,high,1
+NFR-05,NFR,,Security: HTTPS only no secrets in repo text inserted with textContent only,high,2
+NFR-06,NFR,,Performance: no external requests and total page weight under 100 KB,medium,2
+NFR-07,NFR,,Maintainability: all text in one i18n file with identical keys checked by tools/check.js,medium,1
+NFR-08,NFR,,Encoding: UTF-8 and correct html lang so Kazakh letters display correctly,high,1
+US-01,US,FR-01,As a visitor I want to read the site in my language so that I understand it,high,1
+AC-01,AC,US-01,"Given the home page, When I click RU, Then the visible text is Russian and html lang is ru",high,1
+AC-02,AC,US-01,"Given any language, When I click KK or EN, Then the text title and html lang change to that language",high,1
+AC-03,AC,US-01,"Given I chose a language, When I reload the page, Then the same language is shown",low,2
+US-02,US,FR-03,As a recruiter I want to see where the student studies so that I know their background,high,1
+AC-04,AC,US-02,"Given the education section, When it loads, Then it shows KBTU the major and the high school",high,1
+US-03,US,FR-04,As a classmate I want to see which subjects were completed so that I can compare paths,medium,1
+AC-05,AC,US-03,"Given the subjects section, When it loads, Then each subject has a title and short description in the current language",medium,1
+US-04,US,FR-08,As a visitor I want to contact the student without seeing private data,high,2
+AC-06,AC,US-04,"Given the contact form, When I submit it empty, Then an error message in the current language is shown and nothing is sent",high,2
+AC-07,AC,US-04,"Given valid name and message, When I submit, Then my email app opens with the message prefilled",high,2
+US-05,US,NFR-01,As a phone user I want the site to fit my screen so that I can read it without zooming,high,1
+AC-08,AC,US-05,"Given a 375 px wide screen, When I scroll the page, Then there is no horizontal scrolling and the menu button opens the navigation",high,1
+US-06,US,NFR-03,As a keyboard user I want to navigate all sections so that I do not need a mouse,high,2
+AC-09,AC,US-06,"Given the page, When I press Tab, Then a skip link appears first and every link and button has a visible focus outline",high,2
+US-07,US,FR-09,As a visitor I want to know what data is collected so that I can trust the site,medium,1
+AC-10,AC,US-07,"Given the privacy section, When I read it in any language, Then it states no cookies analytics or server-side storage",medium,1
+US-08,US,FR-06,As a teacher I want to open the student's projects safely so that I can verify skills,medium,2
+AC-11,AC,US-08,"Given the projects section, When I open a project link, Then it uses https and opens in a new tab",medium,2
