@@ -1,0 +1,11 @@
+flowchart TD
+    Home["/ (index.html) — one page"] --> Intro["#intro"]
+    Home --> Edu["#education"]
+    Home --> Sub["#subjects"]
+    Home --> Act["#activities"]
+    Home --> Proj["#projects"]
+    Home --> Plans["#plans"]
+    Home --> Contact["#contact"]
+    Home --> Priv["#privacy"]
+    Home -. "?lang=kk | ru | en" .-> Home
+    E404["/404.html"] -->|link| Home

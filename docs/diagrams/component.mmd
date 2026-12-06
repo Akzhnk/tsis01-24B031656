@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph Hosting["InfinityFree (HTTPS)"]
+        HT[".htaccess<br/>UTF-8, HTTPS redirect, 404, headers"]
+        IDX["index.html<br/>structure + data-i18n keys"]
+        E404["404.html"]
+        CSS["assets/css/style.css<br/>tokens, layout, dark mode"]
+        I18N["assets/js/i18n.js<br/>I18N.kk / ru / en<br/>CONTACT_LINKS"]
+        MAIN["assets/js/main.js<br/>applyLang, renderList, renderCards,<br/>setupNav, setupForm, setupReveal"]
+    end
+    Browser((Visitor's browser)) -->|GET over HTTPS| HT --> IDX
+    IDX --> CSS
+    IDX --> I18N
+    IDX --> MAIN
+    MAIN -->|reads| I18N
+    MAIN -->|lang choice| LS[(localStorage)]
+    MAIN -->|mailto:| Mail[Visitor's email app]
+    CHECK["tools/check.js<br/>(dev only, not deployed)"] -.->|validates| I18N
+    CHECK -.->|validates| IDX

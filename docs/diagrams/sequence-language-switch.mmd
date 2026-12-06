@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant M as main.js
+    participant D as i18n.js (I18N)
+    participant S as localStorage
+
+    V->>B: Open https://24b031656.free.nf/?lang=ru
+    B->>M: DOMContentLoaded
+    M->>M: initialLang(): ?lang > saved > navigator.language > kk
+    M->>S: getItem("site-lang")
+    M->>D: I18N[lang]
+    M->>B: set html lang, title, meta description
+    M->>B: fill [data-i18n], [data-i18n-list], [data-i18n-cards]
+    V->>B: Click button data-testid="lang-kk"
+    B->>M: click handler → applyLang("kk")
+    M->>D: I18N.kk
+    M->>B: re-render all text, aria-pressed, html lang = kk
+    M->>S: setItem("site-lang", "kk")
+    M->>B: history.replaceState(?lang=kk)
