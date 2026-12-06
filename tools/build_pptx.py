@@ -64,8 +64,9 @@ slide("Development history", [
     "2. Design: sitemap, wireframes, sequence + component diagrams (Mermaid)",
     "3. First AI output: trilingual skeleton with TODO placeholders — AI invented no facts",
     "4. Real content added and translated; reviewed kk / ru text myself",
-    "5. Agentic code review → 3 accepted, 1 corrected, 1 rejected",
-    "6. Deployment to InfinityFree, hosted tests, v1.0 tag",
+    "5. Agentic review #1 → 3 accepted, 1 corrected, 1 rejected; deployed to InfinityFree",
+    "6. Photo added; refactor of main.js (behaviour unchanged, checks before/after)",
+    "7. Agentic review #2 → 7 fixes (contrast, aria-labels, focus, 404); manual test → header fix; v1.0",
 ])
 
 slide("Key features", [
@@ -75,21 +76,21 @@ slide("Key features", [
     "Contact form with validation messages in 3 languages; sends nothing to a server",
     "Mobile menu, dark mode, gentle scroll animation (off for reduced motion)",
     "Security: HTTPS redirect, Content-Security-Policy, textContent only, no secrets",
-], image=EV / "hosted-mobile-375-kk.jpg")
+], image=EV / "hosted-mobile-375-kk-photo.jpg")
 
 slide("Architecture and design decisions", [
     "index.html = structure + data-i18n keys · i18n.js = content · style.css = presentation · main.js = behaviour",
     "D-01 Client-side i18n in one page: no drift between languages, instant switch — but needs JavaScript",
     "D-02 mailto: form: InfinityFree blocks PHP mail, no stored personal data — but needs an email app",
-    "D-03 No frameworks/fonts/CDNs: 0 external requests, ~23 KB — but more hand-written CSS",
+    "D-03 No frameworks/fonts/CDNs: 0 external requests, ~68 KB incl. photo — but more hand-written CSS",
 ])
 
 slide("Testing and quality", [
-    "tools/check.js: 29/29 automated checks (keys, markers, links, alt, http://, secrets)",
-    "21 tests in tests.csv — every acceptance criterion covered, local and hosted",
+    "tools/check.js: 30/30 automated checks (keys, markers, links, alt, http://, secrets, default title)",
+    "29 tests in tests.csv (T-01…T-29) — every acceptance criterion covered, local and hosted",
     "Live site: http→https, kk/ru/en, all assets 200, no horizontal scroll at 375 px, custom 404",
-    "Defects found and fixed: TODO placeholders, «студент»→«студентка», mailto guard, invisible sections",
-    "Manual test with another person: see 04_testing.md",
+    "Review #2: contrast 3.55:1 → 5.14:1, translated aria-labels, Esc focus fix — verified in browser",
+    "Manual test (my sister, MacBook + Chrome): all worked; her RU screenshot showed the menu wrapping → fixed",
 ])
 
 slide("Challenges", [
@@ -97,7 +98,7 @@ slide("Challenges", [
     "Translation quality and grammatical gender in Russian",
     "Deployment: first upload never reached /htdocs — site showed the default page",
     "  → diagnosed by testing the live URL (all files 404), fixed by uploading inside /htdocs",
-    "InfinityFree blocks non-browser tools (curl) — hosted tests had to run in a real browser",
+    "InfinityFree caches files for 30 days — new photo alt text stayed old → versioned assets + no-cache HTML",
 ], image=EV / "filemanager-htdocs-after-upload.jpg")
 
 slide("Report summary and next steps", [

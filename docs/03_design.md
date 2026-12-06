@@ -26,7 +26,7 @@ Static site, no build step, three layers kept separate:
 
 ## Navigation
 
-A sticky header holds the name, six section links and the language switch. Under 900 px the
+A sticky header holds the name, six section links and the language switch. Under 1180 px the
 section links collapse behind a menu button (`aria-expanded`, closes on link click or Esc).
 The language buttons are **never** hidden in the menu, so a visitor can switch language from any
 scroll position in one tap. A skip link jumps to `<main>`.

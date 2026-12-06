@@ -69,7 +69,7 @@ h3 { font-size: 1.15rem; }
   border-bottom: 1px solid var(--line);
 }
 .header-inner {
-  max-width: 1120px; margin: 0 auto; padding: .6rem 1rem;
+  max-width: 1200px; margin: 0 auto; padding: .6rem 1rem;
   display: flex; align-items: center; gap: 1rem;
 }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-weight: 600; min-width: 0; }
@@ -85,7 +85,7 @@ h3 { font-size: 1.15rem; }
 .site-nav ul { list-style: none; display: flex; gap: .2rem; margin: 0; padding: 0; }
 .site-nav a {
   display: block; padding: .45rem .7rem; border-radius: 8px;
-  color: var(--ink); text-decoration: none; font-size: .95rem;
+  color: var(--ink); text-decoration: none; font-size: .95rem; white-space: nowrap;
 }
 .site-nav a:hover { background: var(--surface); }
 
@@ -117,7 +117,8 @@ h3 { font-size: 1.15rem; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
 
-@media (max-width: 900px) {
+/* Below 1180px the longest (Russian) menu does not fit on one line next to the name, so use the menu button */
+@media (max-width: 1180px) {
   .nav-toggle { display: block; }
   .site-nav {
     position: absolute; left: 0; right: 0; top: 100%;
