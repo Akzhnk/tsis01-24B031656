@@ -1,6 +1,8 @@
 # Low-fidelity wireframes
 
-## Desktop (≥ 900 px)
+## Desktop (≥ 1181 px)
+
+Breakpoint changed from 900 px to 1180 px after the manual test (D-06): below 1181 px the six section links move behind the menu button, as in the mobile wireframe.
 
 ```
 +--------------------------------------------------------------------------+

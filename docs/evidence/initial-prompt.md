@@ -15,8 +15,13 @@ https://github.com/Akzhnk/tsis01-24B031656.       help me to do this
 
 ## First usable output
 
-The first usable output is the site skeleton in commit "Add trilingual one-page site skeleton"
+The first usable output is the site skeleton in commit `7d67a1b` "Add trilingual one-page site skeleton and static checks"
 (`src/index.html`, `src/assets/css/style.css`, `src/assets/js/i18n.js`, `src/assets/js/main.js`,
 `src/404.html`, `src/.htaccess`) with all personal facts left as `TODO` placeholders, because the AI
 had no verified information about the student. `node tools/check.js` on that commit: 25/29 PASS,
 the 4 FAIL lines were exactly the remaining TODO placeholders.
+
+A copy of those files exactly as the AI first produced them (unchanged, taken with `git show 7d67a1b:<file>`) is saved in
+[`first-output/`](first-output/): `src/index.html`, `src/404.html`, `src/.htaccess`, `src/assets/css/style.css`,
+`src/assets/js/i18n.js`, `src/assets/js/main.js`, `src/assets/img/favicon.svg` and `tools/check.js`.
+It is evidence only and is not deployed.
