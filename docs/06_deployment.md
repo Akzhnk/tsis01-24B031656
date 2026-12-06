@@ -57,6 +57,8 @@ site file returned 404 (checked twice from the browser). Fix: opened `htdocs` it
 
 The portrait was added and uploaded the same way (Upload & Unzip into `/htdocs`). The re-test showed old content, because InfinityFree serves every file with `Cache-Control: max-age=2592000` (30 days). Fixed with versioned asset URLs (`?v=2`) and `Cache-Control: no-cache` for HTML in `.htaccess`; confirmed with response headers and a fresh load (T-23).
 
+After the refactoring (T-24) and the second review (R-06..R-12), the site was uploaded again the same way with assets at `?v=4` (commit `c738dfd`). Live check on 2026-12-06: page loads `style.css/i18n.js/main.js?v=4`; kk/ru/en switch `html lang`, translated aria-labels and photo alt; raw HTML title is the Kazakh title; `/does-not-exist` returns 404 with the ҚАЗ/РУС/ENG links; CSP present; HTML `Cache-Control: no-cache`.
+
 ## Hosting limitations
 
 - InfinityFree free plan: new domains can take up to 72 h to resolve everywhere (DNS caching).
