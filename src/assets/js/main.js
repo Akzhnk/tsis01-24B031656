@@ -161,6 +161,7 @@
         return;
       }
       var to = (window.CONTACT_LINKS || {}).email;
+      if (!to) return; /* no public address configured: never build a broken mailto: */
       status.textContent = get(dict[currentLang], "form.ok");
       var href = "mailto:" + encodeURIComponent(to) +
         "?subject=" + encodeURIComponent("Website: " + nameVal) +
