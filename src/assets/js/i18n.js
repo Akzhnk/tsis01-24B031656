@@ -21,6 +21,7 @@ window.I18N = {
       contact: "Байланыс"
     },
     intro: {
+      photoAlt: "Askarbekkyzy Akzhainak — портрет фотосы",
       eyebrow: "Сәлем, мен —",
       role: "KBTU, Ақпараттық жүйелер, 3-курс студенті",
       text: "Мен Қазақстан-Британ техникалық университетінде (SITE мектебі) Ақпараттық жүйелер бағытында оқимын. Сурет салғанды ұнатамын, Student Excellence ұйымын басқарамын және бірінші курс студенттеріне тәлімгер боламын.",
@@ -83,6 +84,7 @@ window.I18N = {
       contact: "Контакты"
     },
     intro: {
+      photoAlt: "Фотография: Askarbekkyzy Akzhainak",
       eyebrow: "Привет, я —",
       role: "Студентка 3 курса KBTU, Информационные системы",
       text: "Я учусь в Казахстанско-Британском техническом университете (школа SITE) по направлению «Информационные системы». Люблю рисовать, руковожу организацией Student Excellence и помогаю первокурсникам как ментор.",
@@ -145,6 +147,7 @@ window.I18N = {
       contact: "Contact"
     },
     intro: {
+      photoAlt: "Portrait of Askarbekkyzy Akzhainak",
       eyebrow: "Hi, I am",
       role: "3rd-year Information Systems student at KBTU",
       text: "I study Information Systems at the Kazakh-British Technical University (School of IT and Engineering, SITE). I love drawing, I lead the Student Excellence organization, and I mentor first-year students.",

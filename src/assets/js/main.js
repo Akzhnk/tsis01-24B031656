@@ -85,6 +85,10 @@
       var v = get(t, n.getAttribute("data-i18n"));
       if (typeof v === "string") n.textContent = v;
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (n) {
+      var v = get(t, n.getAttribute("data-i18n-alt"));
+      if (typeof v === "string") n.setAttribute("alt", v);
+    });
     document.querySelectorAll("[data-i18n-list]").forEach(function (n) {
       renderList(n, get(t, n.getAttribute("data-i18n-list")));
     });

@@ -57,7 +57,7 @@ for (const s of ["intro", "education", "subjects", "activities", "projects", "pl
 
 // 3. Every data-i18n key used in HTML exists in every language
 const get = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
-const keys = [...html.matchAll(/data-i18n(?:-list|-cards)?="([^"]+)"/g)].map(m => m[1]);
+const keys = [...html.matchAll(/data-i18n(?:-list|-cards|-alt)?="([^"]+)"/g)].map(m => m[1]);
 const missing = [];
 for (const l of LANGS) for (const k of keys) if (get(I18N[l], k) === undefined) missing.push(`${l}:${k}`);
 check("all data-i18n keys exist", missing.length === 0, missing.join(", "));

@@ -13,9 +13,10 @@
 | contact | University email, GitHub profile, mailto form | ✓ | ✓ | ✓ | Student |
 | privacy | Privacy statement | ✓ | ✓ | ✓ | Student |
 | UI | Navigation, buttons, form labels, validation messages, page title and description | ✓ | ✓ | ✓ | Student + AI |
+| intro photo (`photo.jpg`) | Portrait of the student, alt text in kk/ru/en | ✓ | ✓ | ✓ | Student's own selfie; added at the student's request on 2026-12-06 |
 | favicon.svg | Two circles, drawn in code for this project | — | — | — | Student, MIT (see `LICENSES.md`) |
 
-No photographs, certificates, third-party icons or other external items are used.
+The only photograph is the student's own selfie. No certificates, third-party icons or other external items are used.
 
 ## Public / private / omitted
 
@@ -30,7 +31,8 @@ No photographs, certificates, third-party icons or other external items are used
 | University email `@kbtu.kz` | public | Institutional address, safe for contact |
 | Personal email, phone number, home address | omitted | Not necessary; privacy |
 | Student ID | public only in repo/URL name | Required by the course for the repo and subdomain names; not shown on the page |
-| Photos of the student or other people | omitted | No photo is published; no permission needed from others |
+| Photo of the student | public | Student chose to publish one portrait; cropped so the background notice board is not shown; EXIF/GPS metadata removed |
+| Photos of other people | omitted | None published, so no permission needed from others |
 | Hosting / GitHub passwords | private | Never stored in the repository |
 
 ## Permissions
